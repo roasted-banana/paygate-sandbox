@@ -1133,7 +1133,8 @@ is applied, a visitor clearing the log) and five on the page.
   drawn; a visitor never reads anyone else's traffic.
 - **"Duplicate callbacks" does not touch a sequence.** The Send callback dialog sends a sequence, and a sequence
   sends exactly what it lists, as it always has for the owner too. A visitor sees the duplicate on a callback sent
-  with a status change. The docs now say so.
+  with a status change. The docs say so, and since 1 December the setting itself does: "Send each single
+  callback twice", with a line on what a sequence does instead.
 
 ---
 

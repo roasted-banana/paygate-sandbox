@@ -44,6 +44,15 @@ describe('the title', () => {
     assert.match(html, /<button data-admin-only [^>]*onclick="openClearLogsModal\(\)"/);
   });
 
+  // The setting never reached a sequence, which sends exactly what it lists
+  // (decision 31). It said "Send callbacks twice", and a visitor who sent a
+  // sequence saw it do nothing; it now says which callbacks it reaches.
+  test('says the duplicate setting reaches a single callback and not a sequence', () => {
+    const item = /<input type="checkbox" id="config-duplicate">[\s\S]*?<\/small>/.exec(html)?.[0] ?? '';
+    assert.match(item, /Send each single callback twice/);
+    assert.match(item, /sequence[^<]*sends exactly what it lists/);
+  });
+
   test('offers a visitor the settings, and tells them whose they are', () => {
     assert.match(html, /<button class="btn btn-secondary" onclick="openConfigModal\(\)"/);
     assert.match(html, /<p data-demo-only[^>]*>[\s\S]*?These are yours[\s\S]*?X-Demo-Token/);
